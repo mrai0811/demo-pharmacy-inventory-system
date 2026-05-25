@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div wicket:id="navigation"></div>
+  <div class="main-content">
+    <div class="topbar"><h1>Dashboard</h1></div>
+    <div class="page-body">
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total medicines</div>
+          <div class="stat-value"><span wicket:id="totalMedicines"></span></div>
+          <div class="stat-sub">In inventory</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low stock</div>
+          <div class="stat-value danger"><span wicket:id="lowStockCount"></span></div>
+          <div class="stat-sub">Below 50 units</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Expiring soon</div>
+          <div class="stat-value warning"><span wicket:id="expiringSoon"></span></div>
+          <div class="stat-sub">Within 30 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today's revenue</div>
+          <div class="stat-value success"><span wicket:id="todayRevenue"></span></div>
+          <div class="stat-sub"><span wicket:id="todayTxCount"></span></div>
+        </div>
+      </div>
+
+      <!-- Low stock + Expiring (all roles) -->
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Low stock alerts</span></div>
+          <table>
+            <thead><tr><th>Medicine</th><th>Generic</th><th>Stock</th><th>Supplier</th></tr></thead>
+            <tbody wicket:id="lowStockList">
+            <tr>
+              <td class="td-name"><span wicket:id="lsName"></span></td>
+              <td class="td-muted"><span wicket:id="lsGeneric"></span></td>
+              <td><span wicket:id="lsStock"></span></td>
+              <td class="td-muted"><span wicket:id="lsSupplier"></span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Expiring soon</span></div>
+          <table>
+            <thead><tr><th>Medicine</th><th>Expiry date</th><th>Stock</th></tr></thead>
+            <tbody wicket:id="expiringList">
+            <tr>
+              <td class="td-name"><span wicket:id="exName"></span></td>
+              <td><span wicket:id="exDate"></span></td>
+              <td><span wicket:id="exStock"></span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent sales (all roles) -->
+      <div class="card" style="margin-top:20px;">
+        <div class="card-header"><span class="card-title">Recent sales</span></div>
+        <table>
+          <thead><tr><th>Sale</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th></tr></thead>
+          <tbody wicket:id="recentSalesList">
+          <tr>
+            <td class="td-muted"><span wicket:id="rsSaleId"></span></td>
+            <td class="td-name"><span wicket:id="rsCustomer"></span></td>
+            <td class="td-muted"><span wicket:id="rsDate"></span></td>
+            <td><span wicket:id="rsItemCount"></span></td>
+            <td style="font-weight:500"><span wicket:id="rsTotal"></span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Activity log (ADMIN only — hidden for Pharmacist) -->
+      <div wicket:id="activitySection" class="card" style="margin-top:20px;">
+        <div class="card-header"><span class="card-title">Activity log</span></div>
+        <table>
+          <thead><tr><th>Action</th><th>Item</th><th>Details</th><th>Time</th></tr></thead>
+          <tbody wicket:id="activityList">
+          <tr>
+            <td><span wicket:id="actAction"></span></td>
+            <td class="td-name"><span wicket:id="actEntity"></span></td>
+            <td class="td-muted" style="font-size:11px"><span wicket:id="actDetails"></span></td>
+            <td class="td-muted"><span wicket:id="actTime"></span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

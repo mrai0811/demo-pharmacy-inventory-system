@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div wicket:id="navigation"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Medicines</h1>
+      <div class="topbar-actions">
+        <a wicket:id="addMedicineLink" class="btn btn-primary">+ Add medicine</a>
+      </div>
+    </div>
+    <div class="page-body">
+      <div wicket:id="feedback" class="feedback-panel"></div>
+      <div class="card">
+        <div class="search-row">
+          <input type="text" wicket:id="searchField" placeholder="Search by name (live)..."/>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Generic</th><th>Manufacturer</th><th>Category</th>
+              <th>Supplier</th><th>Price</th><th>Stock</th><th>Expiry</th><th>Actions</th>
+            </tr>
+          </thead>
+          <!-- WebMarkupContainer wraps tbody -->
+          <tbody wicket:id="tableContainer">
+            <tr wicket:id="medicineTable">
+              <td class="td-name"><span wicket:id="medName"></span></td>
+              <td class="td-muted"><span wicket:id="medGeneric"></span></td>
+              <td class="td-muted"><span wicket:id="medManufacturer"></span></td>
+              <td><span wicket:id="medCategory"></span></td>
+              <td class="td-muted"><span wicket:id="medSupplier"></span></td>
+              <td><span wicket:id="medPrice"></span></td>
+              <td><span wicket:id="medStock"></span></td>
+              <td><span wicket:id="medExpiry"></span></td>
+              <td>
+                <a wicket:id="editLink" class="btn btn-sm">Edit</a>
+                <a wicket:id="deleteLink" class="btn btn-sm btn-danger">Delete</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

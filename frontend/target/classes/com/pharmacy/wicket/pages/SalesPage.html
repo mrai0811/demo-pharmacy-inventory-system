@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div wicket:id="navigation"></div>
+  <div class="main-content">
+    <div class="topbar"><h1>Sales &amp; Dispensing</h1></div>
+    <div class="page-body">
+      <div wicket:id="feedback" class="feedback-panel"></div>
+      <form wicket:id="saleForm">
+        <div class="checkout-grid">
+          <div>
+            <div class="card" style="padding:20px;margin-bottom:20px;">
+              <div class="card-title" style="margin-bottom:14px;">New sale</div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label>Customer name (optional)</label>
+                <input type="text" wicket:id="customerName" placeholder="Walk-in customer"/>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 90px auto;gap:10px;align-items:end;">
+                <div class="form-group">
+                  <label>Select medicine</label>
+                  <select wicket:id="medicineId"></select>
+                </div>
+                <div class="form-group">
+                  <label>Qty</label>
+                  <input type="text" wicket:id="quantity"/>
+                </div>
+                <button wicket:id="addToCart" type="submit" class="btn btn-primary">Add</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Cart</span></div>
+              <table>
+                <thead><tr><th>Medicine</th><th>Qty</th><th>Unit price</th><th>Subtotal</th><th></th></tr></thead>
+                <tbody wicket:id="cartContainer">
+                  <tr wicket:id="cartItems">
+                    <td class="td-name"><span wicket:id="ciName"></span></td>
+                    <td><span wicket:id="ciQty"></span></td>
+                    <td><span wicket:id="ciPrice"></span></td>
+                    <td style="font-weight:500"><span wicket:id="ciSubtotal"></span></td>
+                    <td><a wicket:id="ciRemove" class="btn btn-sm btn-danger">✕</a></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="total-row">
+                <span>Total</span>
+                <span wicket:id="cartTotal" style="font-size:20px;color:#185FA5;"></span>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding:20px;align-self:start;">
+            <div class="card-title" style="margin-bottom:8px;">Checkout</div>
+            <p style="font-size:12px;color:#888;margin-bottom:16px;">
+              Review your cart then proceed to payment.
+            </p>
+            <button wicket:id="checkout" type="submit" class="btn btn-primary"
+                    style="width:100%;justify-content:center;padding:12px;font-size:14px;">
+              Proceed to payment →
+            </button>
+          </div>
+        </div>
+      </form>
+      <div class="card" style="margin-top:24px;">
+        <div class="card-header"><span class="card-title">Recent sales</span></div>
+        <table>
+          <thead><tr><th>Sale</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th></tr></thead>
+          <tbody wicket:id="recentContainer">
+            <tr wicket:id="recentSales">
+              <td class="td-muted"><span wicket:id="sId"></span></td>
+              <td class="td-name"><span wicket:id="sCustomer"></span></td>
+              <td class="td-muted"><span wicket:id="sDate"></span></td>
+              <td><span wicket:id="sItems"></span></td>
+              <td style="font-weight:500"><span wicket:id="sTotal"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

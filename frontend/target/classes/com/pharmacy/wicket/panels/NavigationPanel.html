@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:panel>
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-mark">Rx</span> PharmaSys
+    <small>Medicine Management</small>
+  </div>
+
+  <div class="nav-user">
+    <div class="nav-user-name"><span wicket:id="navFullName"></span></div>
+    <div class="nav-user-role"><span wicket:id="navRole"></span></div>
+  </div>
+
+  <ul class="nav-list">
+    <li><a wicket:id="linkDashboard" class="nav-item"><span class="nav-icon">&#9632;</span> Dashboard</a></li>
+    <li><a wicket:id="linkMedicines" class="nav-item"><span class="nav-icon">&#9670;</span> Medicines</a></li>
+    <li><a wicket:id="linkSales"     class="nav-item"><span class="nav-icon">&#9654;</span> Sales</a></li>
+
+    <!-- Admin only -->
+    <div wicket:id="adminLinks">
+      <li><a wicket:id="linkSuppliers"  class="nav-item"><span class="nav-icon">&#9679;</span> Suppliers</a></li>
+      <li><a wicket:id="linkCategories" class="nav-item"><span class="nav-icon">&#9632;</span> Categories</a></li>
+      <li><a wicket:id="linkUsers"      class="nav-item"><span class="nav-icon">&#9786;</span> Users</a></li>
+    </div>
+  </ul>
+
+  <div class="sidebar-footer">
+<!--    <a href="http://localhost:8080/h2-console" target="_blank" class="h2-link">&#9670; H2 Console</a>-->
+    <a wicket:id="signOutLink" class="signout-link">&#8594; Sign out</a>
+  </div>
+</nav>
+</wicket:panel>
+</body>
+</html>

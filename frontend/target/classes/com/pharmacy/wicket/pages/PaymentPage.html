@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div wicket:id="navigation"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Payment</h1>
+      <div class="topbar-actions">
+        <a wicket:id="backToSales" class="btn">← Back to Sales</a>
+      </div>
+    </div>
+    <div class="page-body">
+      <div wicket:id="feedback" class="feedback-panel"></div>
+
+      <div class="payment-grid">
+
+        <!-- Order summary -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">Order summary</span></div>
+          <div style="padding:16px 18px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+              <span class="td-muted">Customer</span>
+              <span style="font-weight:500"><span wicket:id="summaryCustomer"></span></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+              <span class="td-muted">Items</span>
+              <span><span wicket:id="summaryItemCount"></span></span>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Medicine</th><th>Qty</th><th>Amount</th></tr></thead>
+            <tbody wicket:id="summaryContainer">
+              <tr wicket:id="summaryItems">
+                <td class="td-name"><span wicket:id="siName"></span></td>
+                <td class="td-muted"><span wicket:id="siQty"></span></td>
+                <td style="font-weight:500"><span wicket:id="siSubtotal"></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="total-row">
+            <span>Total due</span>
+            <span style="font-size:22px;color:#185FA5;font-weight:700">
+              <span wicket:id="summaryTotal"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Payment form -->
+        <div>
+
+          <!-- Form panel (hidden after payment) -->
+          <div wicket:id="formPanel">
+            <div class="card" style="padding:24px;">
+              <div class="card-title" style="margin-bottom:20px;font-size:15px;">Select payment method</div>
+              <form wicket:id="paymentForm">
+
+                <!-- Method selector -->
+                <div class="method-tabs">
+                  <span wicket:id="paymentMethod"></span>
+                </div>
+
+                <!-- Cash section -->
+                <div wicket:id="cashSection" class="payment-section">
+                  <div class="form-group" style="margin-bottom:14px;">
+                    <label>Amount tendered ($)</label>
+                    <input type="text" wicket:id="amountTendered" placeholder="Enter cash amount"/>
+                  </div>
+                  <div wicket:id="changeRow" class="change-row">
+                    <span class="td-muted">Change due:</span>
+                    <span style="font-weight:600;font-size:16px;" wicket:id="changeAmount"></span>
+                  </div>
+                </div>
+
+                <!-- Card section -->
+                <div wicket:id="cardSection" class="payment-section">
+                  <div class="form-group" style="margin-bottom:12px;">
+                    <label>Card number</label>
+                    <input type="text" wicket:id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19"/>
+                  </div>
+                  <div class="form-group" style="margin-bottom:12px;">
+                    <label>Card holder name</label>
+                    <input type="text" wicket:id="cardHolder" placeholder="Name on card"/>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+                    <div class="form-group">
+                      <label>Expiry date</label>
+                      <input type="text" wicket:id="cardExpiry" placeholder="MM/YY"/>
+                    </div>
+                    <div class="form-group">
+                      <label>CVV</label>
+                      <input type="text" wicket:id="cardCvv" placeholder="123" maxlength="4"/>
+                    </div>
+                  </div>
+                  <div class="card-note">
+                    <span>&#128274;</span> Card details are for demo purposes only and are not stored.
+                  </div>
+                </div>
+
+                <button wicket:id="confirmPayment" type="submit" class="btn btn-primary"
+                        style="width:100%;justify-content:center;padding:13px;font-size:14px;margin-top:20px;">
+                  Confirm payment
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Success panel (shown after payment) -->
+          <div wicket:id="successPanel" class="success-panel">
+            <div class="success-icon">&#10003;</div>
+            <h2>Payment successful!</h2>
+            <p>Sale <strong><span wicket:id="successSaleId"></span></strong> has been recorded.</p>
+            <div class="success-details">
+              <div><span class="td-muted">Customer</span><span wicket:id="successCustomer"></span></div>
+              <div><span class="td-muted">Amount paid</span><span wicket:id="successTotal"></span></div>
+              <div><span class="td-muted">Change</span><span wicket:id="successChange"></span></div>
+            </div>
+            <a wicket:id="newSaleLink" class="btn btn-primary" style="margin-top:20px;justify-content:center;padding:10px 24px;">
+              New sale
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

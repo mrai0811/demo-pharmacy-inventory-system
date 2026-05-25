@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div class="auth-card auth-card-wide">
+    <div class="auth-logo">
+      <span class="logo-mark">Rx</span>
+      PharmaSys
+    </div>
+    <h2 class="auth-title">Create your account</h2>
+    <p class="auth-subtitle">The first account created will automatically be an Admin.</p>
+
+    <div wicket:id="feedback" class="feedback-panel"></div>
+
+    <form wicket:id="signUpForm">
+      <div class="form-grid" style="margin-bottom:14px;">
+        <div class="form-group">
+          <label>Full name *</label>
+          <input type="text" wicket:id="fullName" placeholder="John Smith"/>
+        </div>
+        <div class="form-group">
+          <label>Username *</label>
+          <input type="text" wicket:id="username" placeholder="johnsmith" autocomplete="username"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="text" wicket:id="email" placeholder="john@pharmacy.com"/>
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select wicket:id="role"></select>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" wicket:id="password" placeholder="Min. 6 characters" autocomplete="new-password"/>
+        </div>
+        <div class="form-group">
+          <label>Confirm password *</label>
+          <input type="password" wicket:id="confirmPassword" placeholder="Repeat password" autocomplete="new-password"/>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary auth-btn">Create account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account?
+      <a href="./signin">Sign in</a>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

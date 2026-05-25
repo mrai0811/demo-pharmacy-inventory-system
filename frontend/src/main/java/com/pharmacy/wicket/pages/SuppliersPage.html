@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div wicket:id="navigation"></div>
+  <div class="main-content">
+    <div class="topbar"><h1>Suppliers</h1></div>
+    <div class="page-body">
+      <div wicket:id="feedback" class="feedback-panel"></div>
+      <div style="display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start;">
+
+        <div class="form-card">
+          <div class="card-title" style="margin-bottom:16px;">Add new supplier</div>
+          <form wicket:id="supplierForm">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label>Supplier name *</label>
+              <input type="text" wicket:id="supName" placeholder="e.g. MediCorp"/>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label>Contact email</label>
+              <input type="text" wicket:id="supEmail" placeholder="orders@supplier.com"/>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label>Phone</label>
+              <input type="text" wicket:id="supPhone" placeholder="555-1234"/>
+            </div>
+            <div class="form-group" style="margin-bottom:18px;">
+              <label>Address</label>
+              <input type="text" wicket:id="supAddress" placeholder="123 Supply St"/>
+            </div>
+            <button wicket:id="saveSupplier" type="submit" class="btn btn-primary"
+                    style="width:100%;justify-content:center;padding:10px;">
+              Add supplier
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">All suppliers</span></div>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th></th></tr>
+            </thead>
+            <!-- WebMarkupContainer wraps tbody so Ajax can refresh it -->
+            <tbody wicket:id="tableContainer">
+              <tr wicket:id="supplierList">
+                <td class="td-name"><span wicket:id="sName"></span></td>
+                <td class="td-muted"><span wicket:id="sEmail"></span></td>
+                <td class="td-muted"><span wicket:id="sPhone"></span></td>
+                <td class="td-muted"><span wicket:id="sAddress"></span></td>
+                <td><a wicket:id="sDelete" class="btn btn-sm btn-danger">Delete</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

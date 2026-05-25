@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div wicket:id="navigation"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <h1>User management</h1>
+      <div class="topbar-actions">
+        <a href="/signup" class="btn btn-primary">+ Add user</a>
+      </div>
+    </div>
+    <div class="page-body">
+      <div wicket:id="feedback" class="feedback-panel"></div>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Full name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th></tr>
+          </thead>
+          <tbody wicket:id="tableContainer">
+            <tr wicket:id="userList">
+              <td class="td-name"><span wicket:id="uFullName"></span></td>
+              <td class="td-muted"><span wicket:id="uUsername"></span></td>
+              <td class="td-muted"><span wicket:id="uEmail"></span></td>
+              <td><span wicket:id="uRole" class="badge badge-category"></span></td>
+              <td><span wicket:id="uActive"></span></td>
+              <td class="td-muted"><span wicket:id="uCreated"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>

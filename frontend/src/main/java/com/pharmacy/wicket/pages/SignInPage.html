@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="logo-mark">Rx</span>
+      PharmaSys
+    </div>
+    <h2 class="auth-title">Sign in to your account</h2>
+
+    <div wicket:id="feedback" class="feedback-panel"></div>
+
+    <form wicket:id="signInForm">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Username</label>
+        <input type="text" wicket:id="username" placeholder="Enter your username" autocomplete="username"/>
+      </div>
+      <div class="form-group" style="margin-bottom:20px;">
+        <label>Password</label>
+        <input type="password" wicket:id="password" placeholder="Enter your password" autocomplete="current-password"/>
+      </div>
+      <button type="submit" class="btn btn-primary auth-btn">Sign in</button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account?
+      <a href="./signup">Create account</a>
+    </div>
+  </div>
+</wicket:extend>
+</body>
+</html>
